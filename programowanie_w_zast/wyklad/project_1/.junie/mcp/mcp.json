@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "C:\\xampp\\php\\php.exe",
+            "args": [
+                "C:\\xampp\\htdocs\\git\\Merito_2026\\programowanie_w_zast\\wyklad\\project_1\\artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
