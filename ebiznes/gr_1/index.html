@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator malowania pokoju</title>
+</head>
+<body>
+    <h2>Malowanie pokoju: 8 zł za m²</h2>
+
+    <label for="length">Wymiary pokoju w metrach</label>
+    <div style="display: flex; gap: 10px;">
+        <input type="number" id="length" placeholder="Długość" step="0.1" min="0" autofocus>
+        <input type="number" id="width" placeholder="Szerokość" step="0.1" min="0">
+        <input type="number" id="height" placeholder="Wysokość" step="0.1" min="0" value="2.5">
+    </div>
+
+    <div class="checkbox">
+        <input type="checkbox" id="paintingCeiling">
+        <label for="paintingCeiling">Malować sufit?</label>
+    </div>
+
+    <button type="submit" onclick="calculateCost();">OBLICZ KOSZT</button>
+
+    <div class="result" id="result">
+        <p>
+            <strong>Powierzchnia całkowita:</strong>
+            <span id="area">0</span> m<sup>2</sup>
+        </p>
+        <p>
+            <strong>Koszt malowania:</strong>
+            <span id="cost">0</span> zł
+        </p>
+    </div>
+
+    <script>
+        function calculateCost() {
+            const length = parseFloat(document.getElementById('length').value);
+            const width = parseFloat(document.getElementById('width').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const paintingCeiling = document.getElementById('paintingCeiling').checked;
+
+            // console.log(length);
+            
+            if (isNaN(length) || isNaN(width) || length <= 0 || width <= 0) {
+                alert("Proszę podać poprawne wymiary pokoju");
+                return;
+            }
+
+            const pricePerSquareMeter = 8;
+
+            let area = 2 * (length + width) * height;
+
+            if (paintingCeiling) {
+                area  += length * width; 
+            }
+
+            const cost = area * pricePerSquareMeter;
+
+            document.getElementById('area').textContent = area.toFixed(2);            
+            document.getElementById('cost').textContent = cost.toFixed(2);            
+        }
+    </script>
+</body>
+</html>

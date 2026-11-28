@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator malowania pokoju</title>
+</head>
+<body>
+    <h2>Malowanie pokoju</h2>
+
+    <label for="length">Wymiary pokoju w metrach</label>
+    <div style="display: flex; gap: 10px">
+        <input type="number" id="length" placeholder="Długość" step="0.1" min="0" autofocus>
+        <input type="number" id="width" placeholder="Szerokość" step="0.1" min="0">
+        <input type="number" id="height" placeholder="Wysokość" step="0.1" min="0">
+        <input type="color" id="color">
+    </div>
+
+    <div class="checkbox">
+        <input type="checkbox" id="paintingCeiling">
+        <label for="paintingCeiling">Malować sufit?</label>
+    </div>
+
+    <button type="submit" onclick="calculateCost()">OBLICZ KOSZT</button>
+
+    <div class="result" id="result">
+        <p>
+            <strong>Powierzchnia całkowita:</strong>
+            <span id="area">0</span>m<sup>2</sup>
+        </p>
+        <p>
+            <strong>Koszt malowania:</strong>
+            <span id="cost">0</span> zł
+        </p>
+        <p>
+            <strong>Kolor farby:</strong>
+            <span id="paintColor">?</span>
+        </p>
+    </div>
+    <script>
+        function calculateCost() {
+            const length = parseFloat(document.getElementById('length').value);
+            const width = parseFloat(document.getElementById('width').value);
+            const paintingCeiling = document.getElementById('paintingCeiling').checked;
+            const height = parseFloat(document.getElementById('height').value);
+            const color = document.getElementById('color').value;
+
+            if (length <= 0 || isNaN(length) || width <= 0 || isNaN(width) || height <= 0 || isNaN(height)) {
+                alert("Proszę podać poprawne wymiary pokoju");
+                return;
+            }
+
+            const pricePerSquareMeter = 10;
+
+            let area = 2 * (length + width) * height;
+            
+            if (paintingCeiling) {
+                area += length * width;
+            }
+
+            const cost = area * pricePerSquareMeter;
+
+            document.getElementById('area').textContent = area;
+            document.getElementById('cost').textContent = cost;
+            document.getElementById('paintColor').textContent = color;
+
+            
+        }
+    </script>
+</body>
+</html>

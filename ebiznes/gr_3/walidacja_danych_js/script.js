@@ -1,0 +1,138 @@
+// walidacja imienia
+function validateName() {
+    // pobieramy pole imię
+    const field = document.getElementById("name");
+
+    // pobieramy miejsce na komunikat
+    const message = document.getElementById("nameError");
+
+    // pobieram wpisane imię
+    const name = field.value.trim();
+    
+    if (name === "") {
+        message.textContent = "❌ Podaj imię";
+        message.className = "error";
+
+        return false;
+    }
+
+    if (name.length < 2) {
+        message.textContent = "❌ Imię musi mieć co najmniej 2 znaki";
+        message.className = "error";
+
+        return false;
+    }
+
+    // imię jest poprawne
+    message.textContent = "✅ Imię jest poprawne";
+    message.className = "success";
+
+    return true;
+}
+
+// walidacja wieku
+function validateAge() {
+    // pobieramy pole wieku
+    const field = document.getElementById("age");
+
+    // pobieramy miejsce na komunikat
+    const message = document.getElementById("ageError");
+
+    // pobieram wpisane imię
+    const ageText = field.value.trim();
+    
+    if (ageText === "") {
+        message.textContent = "❌ Podaj wiek";
+        message.className = "error";
+
+        return false;
+    }
+
+    if (!/^[0-9]+$/.test(ageText)) {
+        message.textContent = "❌ Wiek może zawierać tylko cyfry";
+        message.className = "error";
+
+        return false;
+    }
+
+    // zamieniamy tekst na liczbę
+    const age = Number(ageText);
+
+    if (age < 1 || age > 150) {
+        message.textContent = "❌ Wiek musi być od 1 do 150 lat";
+        message.className = "error";
+
+        return false;
+    }
+
+    // imię jest poprawne
+    message.textContent = "✅ Wiek jest poprawny";
+    message.className = "success";
+
+    return true;
+}
+
+// walidacja całęgo formularza
+function validateForm() {
+    let valid = true;
+
+    if (!validateName()) {
+        valid = false;
+    }
+
+    if (!validateAge()) {
+        valid = false;
+    }
+
+    return valid;
+}
+
+// sprawdzenie pól po ich opuszczeniu
+document.getElementById("name").addEventListener("blur", validateName);
+document.getElementById("age").addEventListener("blur", validateAge);
+
+// wysyłanie formularza
+const form = document.getElementById("registrationForm");
+
+form.addEventListener("submit", function(event){
+    event.preventDefault();
+
+    const valid = validateForm();
+
+    if (!valid) {
+        return;
+    }
+
+    const name = document.getElementById("name").value.trim();
+    const age = document.getElementById("age").value.trim();
+    
+    showResult(name, age);
+});
+
+// wyświetlenie podsumowania
+function showResult(name, age) {
+    // ukrywamy formularz
+    document.getElementById("formCard").classList.add("hidden");
+
+    // pokazujemy podsumowanie
+    document.getElementById("resultCard").classList.remove("hidden");
+
+    // wyświetlamy dane
+    document.getElementById("result").innerHTML = `
+        <strong>Dane uczestnika:</strong><br><br>
+        Imię i nazwisko: <b>${name}</b><br>
+        Wiek: <b>${age}</b><br>
+    `;
+
+    // console.log(`Imię: ${name}`);
+}
+
+// poprawienie danych
+function editData() {
+    // ukrywamy podsumowanie
+    document.getElementById("resultCard").classList.add("hidden");
+
+    // pokazujemy formularz
+    document.getElementById("formCard").classList.remove("hidden");
+
+}

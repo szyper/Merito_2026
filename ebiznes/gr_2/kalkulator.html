@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator malowania pokoju</title>
+</head>
+<body>
+    <h2>Malowanie pokoju: 10zł za m²</h2>
+
+    <label for="length">Wymiary pokoju w metrach:</label>
+    <div style="display: flex; gap:10px;">
+        <input type="number" id="length" placeholder="Długość" step="0.1" min="0" autofocus>
+        <input type="number" id="width" placeholder="Szerokość" step="0.1" min="0">
+        <input type="number" id="height" placeholder="Wysokość" step="0.1" min="0">
+        <!-- kolor -->
+         <input type="color" id="paintColor">
+    </div>
+
+    <div class="checkbox">
+        <input type="checkbox" id="paintingCeiling">
+        <label for="paintingCeiling">Malować sufit?</label>
+    </div>
+
+    <button type="submit" onclick="calculateCost()">OBLICZ KOSZT</button>
+
+    <div class="result" id="result">
+        <p>
+            <strong>Powierzchnia całkowita:</strong>
+            <span id="area">0</span> m<sup>2</sup>
+        </p>
+        <p>
+            <strong>Koszt malowania:</strong>
+            <span id="cost">0</span> zł
+        </p>
+        <p>
+            <strong>Kolor:</strong>
+            <span id="color">?</span>
+        </p>
+    </div>
+
+    <script>
+        function calculateCost() {
+            // alert("test");
+            // console.log("konsola");
+            
+            const length = parseFloat(document.getElementById('length').value);
+            const width = parseFloat(document.getElementById('width').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const paintingCeiling = document.getElementById('paintingCeiling').checked;
+            const color = document.getElementById('paintColor').value;
+
+
+            const pricePerSquareMeter = 10;
+
+            if (length <= 0 || isNaN(length) || width <= 0 || isNaN(width) || height <= 0 || isNaN(height)) {
+                alert("Wypełnij poprawnie dane!");
+                return;
+            }
+
+            // obliczenie powierzczhni ścian 
+            let area = 2 * (length + width) * height;
+
+            if (paintingCeiling) {
+                area += length * width; // area = area + (length * width)
+            }
+            // 2 * (2 + 3) * 2,5 = 25
+
+            // 2 * (2*2,5) = 10
+            // 2 * (3*2,5) = 15
+            // 25
+
+            let cost = area * pricePerSquareMeter;
+            // console.log(area);
+            // console.log(cost);
+            
+            document.getElementById('area').textContent = area.toFixed(2);
+            document.getElementById('cost').textContent = cost.toFixed(2);
+            document.getElementById('color').textContent = color;
+        }
+    </script>
+</body>
+</html>
